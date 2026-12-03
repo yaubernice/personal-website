@@ -1,0 +1,57 @@
+{
+  "scene": { "width": 1920, "height": 1080 },
+  "layers": [
+    { "id": "room", "depth": 0.08 },
+    { "id": "corkboard", "depth": 0.22 },
+    { "id": "lamp", "depth": 0.32 },
+    { "id": "desk", "depth": 0.46 },
+    { "id": "plant", "depth": 0.6 },
+    { "id": "laptop", "depth": 0.74 },
+    { "id": "papers", "depth": 0.86 },
+    { "id": "sketchbook", "depth": 0.96 }
+  ],
+  "hotspots": [
+    {
+      "id": "laptop",
+      "label": "Laptop: Projects",
+      "layer": "laptop",
+      "section": "projects",
+      "polygon": []
+    },
+    {
+      "id": "clipboard",
+      "label": "Paper: Resume",
+      "layer": "papers",
+      "section": "resume",
+      "polygon": []
+    },
+    {
+      "id": "sketchbook",
+      "label": "Sketchbook: Doodle wall",
+      "layer": "sketchbook",
+      "section": "doodle",
+      "polygon": []
+    },
+    {
+      "id": "plant",
+      "label": "Potted plant: Colour puzzle",
+      "layer": "plant",
+      "section": "plant",
+      "polygon": []
+    },
+    {
+      "id": "note",
+      "label": "Sticky note: About",
+      "layer": "corkboard",
+      "section": "about",
+      "polygon": []
+    },
+    {
+      "id": "mug",
+      "label": "Jar: Tools and links",
+      "layer": "papers",
+      "section": "tools",
+      "polygon": []
+    }
+  ]
+}

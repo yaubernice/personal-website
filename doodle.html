@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doodle wall — Bernice Yau</title>
+  <link rel="stylesheet" href="css/doodle.css">
+</head>
+<body>
+  <!-- ES modules need a local server. python3 -m http.server, then open this page. -->
+  <main class="sheet" data-doodle data-tool="pencil">
+    <header class="mast">
+      <p class="name">Bernice Yau</p>
+      <h1>Doodle wall</h1>
+      <p class="lede">A page from the sketchbook. The pencil draws, the bucket fills the region you click, and undo keeps the bitmap from before each stroke.</p>
+    </header>
+
+    <div class="tools">
+      <button type="button" data-tool="pencil" aria-pressed="true">pencil</button>
+      <button type="button" data-tool="bucket" aria-pressed="false">bucket</button>
+      <button type="button" data-action="undo" disabled>undo</button>
+      <button type="button" data-action="redo" disabled>redo</button>
+      <button type="button" data-action="clear">clear</button>
+      <div class="swatches" data-swatches role="group" aria-label="Colours"></div>
+      <label class="check"><input type="checkbox" data-smooth> smooth strokes</label>
+      <label class="check"><input type="checkbox" data-how-toggle aria-controls="how" aria-expanded="false"> how this works</label>
+    </div>
+
+    <div class="frame">
+      <canvas width="900" height="600" aria-label="Blank drawing page"></canvas>
+    </div>
+    <p class="status" data-status>Queue: 0 · Undo stack: 0 · Redo stack: 0</p>
+    <p class="live" data-live aria-live="polite"></p>
+
+    <section id="how" class="how" data-how hidden>
+      <h2>The bucket</h2>
+      <p><code>createFlood</code> reads the pixel you clicked and walks up, down, left, and right. A neighbour joins the region when red, green, blue, and alpha are each within 48 of that first pixel. The 48 is the tolerance for the grey fringe a pencil leaves: close enough still counts as the same colour, and a real stroke does not. Pixels that have been accepted but not yet walked sit in a queue, first in, first out, so the colour spreads as a ring. The queue is a fixed array and a read index. The function never calls itself.</p>
+      <p>With this toggle on, each frame takes a few hundred pixels off the front of that queue and paints them in a contrasting colour before settling them into the paint you chose. The queue count under the page is those waiting pixels, not the size of the whole region. Undo stack and redo stack are the depths of the two history stacks.</p>
+      <h2>Undo and redo</h2>
+      <p><code>createHistory</code> stores two stacks of bitmaps. Finishing a stroke or a fill pushes the previous bitmap onto the undo stack and clears the redo stack, so the other future is gone. Undo pops that bitmap back onto the page and pushes the page you were looking at onto redo. The cap is 12. Each entry is the whole page, so the oldest copy is dropped once the stack is full. Ctrl+Z or Cmd+Z, and Ctrl+Shift+Z or Cmd+Shift+Z, call the same stacks. Undo during a stroke drops that stroke. Undo during a fill throws the walk away.</p>
+      <h2>Smooth strokes</h2>
+      <p>With smooth strokes on, lifting the pencil runs <code>simplifyStroke</code>. That is Ramer–Douglas–Peucker: take a span of the line, find the point farthest from the straight line through its ends, and keep it only if it bends away by more than a couple of pixels. Spans wait on their own stack, so a long scribble cannot recurse off the call stack. A curve you meant stays. The small shake does not.</p>
+      <p>If the system asks for reduced motion, the fill is the same walk, finished in one step, and the ring is not played back.</p>
+    </section>
+
+    <p class="where"><code>createFlood</code>, <code>createHistory</code>, and <code>simplifyStroke</code> are at the top of <code>js/doodle.js</code>. The rest of that file only connects them to this page.</p>
+  </main>
+  <noscript>This page needs JavaScript for the pencil, the bucket, and undo.</noscript>
+  <script type="module" src="js/doodle.js"></script>
+</body>
+</html>

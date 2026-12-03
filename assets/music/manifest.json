@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lover-girl",
+    "title": "Lover Girl",
+    "artist": "Laufey",
+    "album": "A Matter Of Time",
+    "cover": "assets/music/lover-girl.jpg",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/98/ee/4e98eea8-b899-da9e-f90c-9efcaa4053ad/mzaf_7397621132473854098.plus.aac.p.m4a"
+  },
+  {
+    "id": "anyone",
+    "title": "Anyone",
+    "artist": "Justin Bieber",
+    "album": "Anyone - Single",
+    "cover": "assets/music/anyone.jpg",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/37/ee/b937eedf-90ef-e70f-1666-312f7086cc13/mzaf_11719232617520991432.plus.aac.p.m4a"
+  },
+  {
+    "id": "something-just-like-this",
+    "title": "Something Just Like This",
+    "artist": "The Chainsmokers & Coldplay",
+    "album": "Memories...Do Not Open",
+    "cover": "assets/music/something-just-like-this.jpg",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/64/7f/96/647f9601-aa94-3599-6c73-0143510b8b92/mzaf_13538528720942742126.plus.aac.p.m4a"
+  },
+  {
+    "id": "her",
+    "title": "her",
+    "artist": "JVKE",
+    "album": "her - Single",
+    "cover": "assets/music/her.jpg",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/20/68/e3206897-c043-0e44-0909-cf6bd75c17df/mzaf_9868200905441748258.plus.aac.p.m4a"
+  }
+]
