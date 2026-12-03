@@ -252,8 +252,7 @@ export const resume = {
   },
   achievements: [
     "HKUST Dean’s List",
-    "GDG Hackathon 2026 Champion",
-    "Roostoo Quant Hackathon · Shortlisted",
+    "GDG Hackathon 2026 Participant",
     "Sinovation Living Lab · 1st Runner-up",
     "Tongcheng Travel Scholarship 2024–2025",
     "Champion · Social Enterprise Challenge 2022–2023",

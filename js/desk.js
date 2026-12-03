@@ -1035,9 +1035,9 @@ function paintScreen() {
   });
   const lines = [
     [["const", "#c5d8d6"], [" projects ", inkSoft], ["=", "#f0d56e"], [" [", inkSoft]],
-    [["  { ", inkSoft], ["name", "#f0c8c4"], [": ", inkSoft], ['"Roostoo"', "#f0d56e"], [" },", inkSoft]],
     [["  { ", inkSoft], ["name", "#f0c8c4"], [": ", inkSoft], ['"Portfolytix"', "#f0d56e"], [" },", inkSoft]],
     [["  { ", inkSoft], ["name", "#f0c8c4"], [": ", inkSoft], ['"Sinovation"', "#f0d56e"], [" },", inkSoft]],
+    [["  { ", inkSoft], ["name", "#f0c8c4"], [": ", inkSoft], ['"Surge"', "#f0d56e"], [" },", inkSoft]],
     [["]", inkSoft]],
     [[""]],
     [["function ", "#c5d8d6"], ["open", "#f0c8c4"], ["(desk) {", inkSoft]],
