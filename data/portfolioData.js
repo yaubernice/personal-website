@@ -9,58 +9,6 @@ export const filters = [
 
 export const projects = [
   {
-    id: "crypto",
-    title: "Crypto Quant Trading System",
-    subtitle: "Multi-timeframe trend & mean-reversion engine",
-    badge: "Shortlisted Team",
-    badgeTone: "active",
-    categories: ["quant", "ai"],
-    icon: "chart",
-    demo: "",
-    github: "https://github.com/yaubernice",
-    stack: {
-      Core: ["Python", "NumPy", "Pandas"],
-      Frontend: ["Matplotlib", "equity curve report"],
-      "Backend / Data": ["Binance API", "asyncio", "walk-forward splits"],
-    },
-    metrics: [
-      { label: "Sharpe", value: "2.14" },
-      { label: "Max DD", value: "-6.1%" },
-      { label: "Win rate", value: "58.4%" },
-    ],
-    media: {
-      default: "chart",
-      shots: [],
-      chart: {
-        title: "Backtest Performance: BTC/USDT & ETH/USDT (15m)",
-        caption: "Cumulative Return +34.2% vs Benchmark",
-        stats: "Sharpe: 2.14 · Max DD: -6.1% · Win Rate: 58.4%",
-      },
-      video: "",
-    },
-    built: [
-      "Vectorized and event-driven backtester for multi-timeframe trend and mean-reversion signals.",
-      "ATR-based position sizing with walk-forward validation to keep sizing honest out of sample.",
-      "Live market-order routing sketch over Binance via Python asyncio.",
-    ],
-    pipeline: [
-      { title: "Bars in", detail: "15m OHLCV from Binance for BTC/USDT & ETH/USDT." },
-      { title: "Signal stack", detail: "ADX regime filter → trend / mean-reversion legs." },
-      { title: "Size & risk", detail: "ATR sizing with hard drawdown caps before scale-up." },
-      { title: "Validate", detail: "Walk-forward folds; no look-ahead on indicators or fills." },
-    ],
-    tradeoffs: [
-      "Walk-forward over a single in-sample fit — slower to tune, but avoids optimistic curve-fitting.",
-      "ADX gate before entries: fewer trades in chop, but misses some early trend legs.",
-      "Risk caps bind position growth even when signal confidence is high.",
-    ],
-    impact: [
-      "Shortlisted out of 120+ teams · Roostoo Quant Hackathon 2025.",
-      "0% look-ahead error on the reported backtest path.",
-      "3+ years of historical bars under the same pipeline.",
-    ],
-  },
-  {
     id: "portfolytix",
     title: "Portfolytix",
     subtitle: "Ledger-derived holdings and time-weighted returns",
@@ -342,11 +290,6 @@ export const resume = {
     },
   ],
   featured: [
-    {
-      id: "crypto",
-      title: "Crypto Quant Trading System",
-      blurb: "Multi-timeframe trend & mean-reversion engine with walk-forward checks.",
-    },
     {
       id: "portfolytix",
       title: "Portfolytix",
