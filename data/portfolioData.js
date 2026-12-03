@@ -227,7 +227,7 @@ export const projects = [
 
 export const resume = {
   name: "Yau, Cheuk Nam Bernice",
-  headline: "Computer Science & Quantitative Finance Dual-Degree Student · HKUST",
+  headline: "Computer Science & Finance Dual-Degree Student · HKUST",
   location: "Hong Kong",
   email: "yaubernice@gmail.com",
   phone: "",
