@@ -95,8 +95,6 @@ export const projects = [
       shots: [
         { src: "assets/projects/sinovation-executive.png", alt: "Sinovation executive dashboard." },
         { src: "assets/projects/sinovation-operations.png", alt: "Sinovation operations console." },
-        { src: "assets/projects/sinovation-chat.png", alt: "Sinovation chat interface." },
-        { src: "assets/projects/sinovation-dashboard.png", alt: "Sinovation analytics dashboard." },
       ],
       chart: null,
       video: "",
@@ -147,7 +145,6 @@ export const projects = [
       default: "shots",
       shots: [
         { src: "assets/projects/surge-map.png", alt: "Hong Kong ride-hailing map with routed path." },
-        { src: "assets/projects/surge-dashboard.png", alt: "Surge pricing dashboard." },
       ],
       chart: null,
       video: "",
@@ -200,7 +197,6 @@ export const projects = [
         { src: "assets/projects/similarity-search.png", alt: "Similarity studio nearest neighbours." },
         { src: "assets/projects/similarity-evaluation.png", alt: "Similarity evaluation metrics." },
         { src: "assets/projects/similarity-compare.jpg", alt: "Model comparison on one photograph." },
-        { src: "assets/projects/similarity-studio.png", alt: "Similarity studio interface." },
       ],
       chart: null,
       video: "",
