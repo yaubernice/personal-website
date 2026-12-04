@@ -151,17 +151,163 @@ body {
   padding: 0 8vw;
   text-align: center;
   pointer-events: none;
-  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-  font-size: clamp(1.7rem, 3.8vw, 2.85rem);
+  font-family: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 400;
-  letter-spacing: 0.045em;
-  color: rgba(122, 84, 48, 0.9);
+  font-variation-settings: "SOFT" 60, "opsz" 72;
+  letter-spacing: 0.08em;
+  color: rgba(122, 84, 48, 0.94);
   opacity: 0;
-  transition: opacity 1.4s ease;
+  transition: opacity 1.1s ease;
 }
 
 .welcome.is-on {
   opacity: 1;
+}
+
+.welcome-glow {
+  position: absolute;
+  width: min(28rem, 72vw);
+  height: min(14rem, 36vw);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 244, 220, 0.55) 0%, rgba(255, 220, 170, 0.18) 42%, transparent 72%);
+  filter: blur(8px);
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 900ms ease, transform 1.2s ease;
+  pointer-events: none;
+}
+
+.welcome.is-on .welcome-glow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.welcome.is-magic .welcome-glow {
+  animation: welcome-glow-breathe 2.4s ease-in-out infinite;
+}
+
+.welcome-line {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 1.2em;
+  text-shadow:
+    0 0 18px rgba(255, 236, 200, 0.45),
+    0 1px 0 rgba(255, 252, 245, 0.35);
+}
+
+.welcome-text {
+  white-space: pre;
+}
+
+.welcome-text .welcome-star {
+  display: inline-block;
+  margin-left: 0.12em;
+  color: rgba(214, 168, 92, 0.98);
+  text-shadow:
+    0 0 10px rgba(255, 220, 140, 0.85),
+    0 0 22px rgba(255, 200, 110, 0.45);
+  transform-origin: center;
+}
+
+.welcome.is-magic .welcome-star {
+  animation: welcome-star-twinkle 1.6s ease-in-out infinite;
+}
+
+.welcome-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.92em;
+  margin-left: 0.08em;
+  background: rgba(122, 84, 48, 0.72);
+  border-radius: 1px;
+  opacity: 0;
+  transform: translateY(0.08em);
+  box-shadow: 0 0 10px rgba(255, 220, 160, 0.45);
+}
+
+.welcome.is-typing .welcome-caret {
+  opacity: 1;
+  animation: welcome-caret-blink 0.78s steps(1) infinite;
+}
+
+.welcome-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.welcome-spark {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: var(--sy, 50%);
+  width: var(--size, 0.28rem);
+  height: var(--size, 0.28rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e8 0%, #f0c878 55%, transparent 72%);
+  box-shadow:
+    0 0 8px rgba(255, 220, 150, 0.9),
+    0 0 16px rgba(255, 200, 120, 0.35);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+
+.welcome.is-magic .welcome-spark {
+  animation: welcome-spark-drift var(--dur, 2.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes welcome-caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes welcome-star-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+  40% { transform: scale(1.14) rotate(8deg); filter: brightness(1.25); }
+  70% { transform: scale(0.96) rotate(-4deg); filter: brightness(1.08); }
+}
+
+@keyframes welcome-glow-breathe {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes welcome-spark-drift {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) translateY(0.6rem);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -1.2rem))) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -2.2rem))) scale(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome.is-magic .welcome-glow,
+  .welcome.is-magic .welcome-star,
+  .welcome.is-magic .welcome-spark,
+  .welcome.is-typing .welcome-caret {
+    animation: none;
+  }
+
+  .welcome.is-typing .welcome-caret {
+    opacity: 0;
+  }
 }
 
 .hint,

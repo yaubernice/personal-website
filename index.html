@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,650;1,9..144,400;1,9..144,550&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/scene.css?v=intro63">
+  <link rel="stylesheet" href="css/scene.css?v=intro64">
   <link rel="stylesheet" href="css/studio.css?v=studio13">
   <link rel="stylesheet" href="css/music.css?v=music6">
   <script type="importmap">
@@ -120,7 +120,13 @@
 
   <p class="mark">the workbench // hello!</p>
   <div class="veil" data-veil></div>
-  <p class="welcome" data-welcome aria-hidden="true">welcome to Bernice's space</p>
+  <p class="welcome" data-welcome aria-hidden="true">
+    <span class="welcome-glow" aria-hidden="true"></span>
+    <span class="welcome-sparks" data-welcome-sparks aria-hidden="true"></span>
+    <span class="welcome-line">
+      <span class="welcome-text" data-welcome-text></span><span class="welcome-caret" data-welcome-caret aria-hidden="true"></span>
+    </span>
+  </p>
   <button type="button" class="skip" data-skip hidden>skip intro</button>
   <button type="button" class="theme" data-theme aria-pressed="false" aria-label="Switch to sunset mode">Sunset</button>
   <div class="orbit" aria-label="Turn the view">
@@ -211,6 +217,6 @@
     <textarea data-edit-json readonly spellcheck="false" aria-label="Hotspot JSON"></textarea>
   </aside>
 
-  <script type="module" src="js/workbench.js?v=intro140"></script>
+  <script type="module" src="js/workbench.js?v=intro141"></script>
 </body>
 </html>

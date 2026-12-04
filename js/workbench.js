@@ -1432,9 +1432,13 @@ function glimpse(point, eye) {
 function releaseIntro() {
   telling = false;
   skip.hidden = true;
-  welcome.classList.remove("is-on");
+  welcome.classList.remove("is-on", "is-typing", "is-magic");
   veil.classList.remove("is-on");
   welcome.setAttribute("aria-hidden", "true");
+  const textNode = welcome?.querySelector("[data-welcome-text]");
+  const caret = welcome?.querySelector("[data-welcome-caret]");
+  if (textNode) textNode.textContent = "";
+  if (caret) caret.hidden = false;
   const orbit = orbitControls();
   if (orbit) orbit.enabled = true;
   document.body.classList.remove("is-intro");
@@ -1448,18 +1452,75 @@ function finishIntro() {
   releaseIntro();
 }
 
+function seedWelcomeSparks() {
+  const root = welcome?.querySelector("[data-welcome-sparks]");
+  if (!root || root.childElementCount) return;
+  const spots = [
+    [28, 38], [72, 34], [48, 28], [36, 58], [64, 56],
+    [22, 48], [78, 46], [42, 42], [58, 40], [50, 62],
+    [18, 36], [82, 38], [33, 30], [67, 64],
+  ];
+  root.innerHTML = spots.map(([x, y], index) => {
+    const dx = ((index % 5) - 2) * 10;
+    const dy = -18 - (index % 4) * 8;
+    const size = 0.18 + (index % 3) * 0.08;
+    const dur = 1.8 + (index % 4) * 0.35;
+    return `<i class="welcome-spark" style="--sx:${x}%; --sy:${y}%; --dx:${dx}px; --dy:${dy}px; --size:${size}rem; --dur:${dur}s; --delay:${index * 110}ms"></i>`;
+  }).join("");
+}
+
 function showWelcome(then) {
+  const textNode = welcome?.querySelector("[data-welcome-text]");
+  const caret = welcome?.querySelector("[data-welcome-caret]");
+  const phrase = "welcome ★";
+  seedWelcomeSparks();
+  if (textNode) textNode.textContent = "";
+  welcome.classList.remove("is-typing", "is-magic");
   welcome.classList.add("is-on");
   veil.classList.add("is-on");
   welcome.setAttribute("aria-hidden", "false");
-  introTimer = window.setTimeout(() => {
+
+  const dismiss = () => {
     if (!telling) return;
+    welcome.classList.remove("is-typing", "is-magic");
     welcome.classList.remove("is-on");
     veil.classList.remove("is-on");
     introTimer = window.setTimeout(() => {
       if (telling) then();
-    }, reduce ? 0 : 1100);
-  }, reduce ? 1600 : 2600);
+    }, reduce ? 0 : 900);
+  };
+
+  if (reduce || !textNode) {
+    if (textNode) {
+      textNode.innerHTML = 'welcome <span class="welcome-star">★</span>';
+    }
+    welcome.classList.add("is-magic");
+    introTimer = window.setTimeout(dismiss, 1600);
+    return;
+  }
+
+  welcome.classList.add("is-typing");
+  let index = 0;
+  const typeNext = () => {
+    if (!telling) return;
+    if (index >= phrase.length) {
+      welcome.classList.remove("is-typing");
+      welcome.classList.add("is-magic");
+      if (caret) caret.hidden = true;
+      introTimer = window.setTimeout(dismiss, 1700);
+      return;
+    }
+    const ch = phrase[index];
+    index += 1;
+    if (ch === "★") {
+      textNode.insertAdjacentHTML("beforeend", '<span class="welcome-star">★</span>');
+    } else {
+      textNode.textContent += ch;
+    }
+    const pause = ch === " " ? 160 : ch === "★" ? 220 : 78 + (index % 3) * 18;
+    introTimer = window.setTimeout(typeNext, pause);
+  };
+  introTimer = window.setTimeout(typeNext, 280);
 }
 
 function playIntro(saved) {
